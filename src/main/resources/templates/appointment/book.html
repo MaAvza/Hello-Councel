@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelloCounsel - Book Appointment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <link href="/css/book.css" rel="stylesheet">
+</head>
+<body>
+<!-- navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+        <a class="navbar-brand brand-font fw-bold" href="/">HelloCounsel</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white" href="/content/feed">Q&A & Blog</a>
+            <a class="nav-link text-white" href="/appointments/available">Appointments</a>
+            <a class="nav-link text-white" href="/profile">Dashboard</a>
+            <a class="nav-link text-white" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card-custom">
+                <!-- header using dedicated css classes -->
+                <div class="book-header">
+                    <h1 class="brand-font">Book Appointment</h1>
+                    <p>Schedule your legal consultation</p>
+                </div>
+
+                <div class="card-body">
+                    <!-- error messages -->
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <!-- selected time slot info using dedicated css -->
+                    <div class="time-slot-info">
+                        <h6>Selected Time Slot:</h6>
+                        <div class="lawyer-info">
+                            <div class="lawyer-name" th:text="${timeSlot.lawyer.fullName}"></div>
+                            <div class="lawyer-specialization" th:text="${timeSlot.lawyer.identityDisplay}"></div>
+                        </div>
+                        <div class="slot-details">
+                            <div class="slot-detail-item">
+                                <div class="slot-detail-label">Date:</div>
+                                <div class="slot-detail-value" th:text="${#temporals.format(timeSlot.startTime, 'EEEE, MMM dd, yyyy')}"></div>
+                            </div>
+                            <div class="slot-detail-item">
+                                <div class="slot-detail-label">Time:</div>
+                                <div class="slot-detail-value" th:text="${#temporals.format(timeSlot.startTime, 'HH:mm')} + ' - ' + ${#temporals.format(timeSlot.endTime, 'HH:mm')}"></div>
+                            </div>
+                            <div class="slot-detail-item">
+                                <div class="slot-detail-label">Duration:</div>
+                                <div class="slot-detail-value" th:text="${timeSlot.durationMinutes} + ' minutes'"></div>
+                            </div>
+                        </div>
+                        <div th:if="${timeSlot.notes}" class="mt-2">
+                            <div class="slot-detail-label">Lawyer's Note:</div>
+                            <div class="slot-detail-value" th:text="${timeSlot.notes}"></div>
+                        </div>
+                    </div>
+
+                    <!-- client info using dedicated css -->
+                    <div class="client-info d-flex align-items-center">
+                        <div class="client-role-badge">CLIENT</div>
+                        <div class="client-details">
+                            <div class="client-name" th:text="${currentUser.fullName}"></div>
+                            <div class="client-email" th:text="${currentUser.email}"></div>
+                        </div>
+                    </div>
+
+                    <!-- important notice using dedicated css -->
+                    <div class="important-notice">
+                        <div class="notice-title">Important Information:</div>
+                        <ul class="notice-list">
+                            <li><strong>Approval Required:</strong> Your request will be reviewed by the lawyer</li>
+                            <li><strong>Be Specific:</strong> Provide clear details about your legal matter</li>
+                            <li><strong>Response Time:</strong> You'll receive confirmation within 24 hours</li>
+                            <li><strong>Cancellation:</strong> You can cancel before lawyer approval</li>
+                        </ul>
+                    </div>
+
+                    <form th:action="@{'/appointments/book/' + ${timeSlot.id}}" method="post" id="bookingForm" class="booking-form">
+                        <!-- legal matter description -->
+                        <div class="form-section">
+                            <label for="description" class="form-section-title">
+                                Legal Matter Description <span class="text-danger">*</span>
+                            </label>
+                            <textarea class="form-control description-textarea"
+                                      id="description"
+                                      name="description"
+                                      required
+                                      placeholder="Please describe your legal matter in detail..."
+                                      rows="6"
+                                      maxlength="1000"></textarea>
+                            <div class="form-help">
+                                <strong>Include:</strong> Background, specific questions, desired outcome, any documents you have
+                            </div>
+                            <div class="char-counter-container">
+                                <small class="text-muted">This helps the lawyer prepare for your consultation</small>
+                                <small class="char-counter">
+                                    <span id="charCount">0</span>/1000 characters
+                                </small>
+                            </div>
+                        </div>
+
+                        <div class="preparation-guide">
+                            <div class="guide-title">How to Prepare</div>
+                            <div class="guide-columns">
+                                <ul class="guide-list">
+                                    <li><strong>Gather relevant documents</strong></li>
+                                    <li><strong>Write down key dates and events</strong></li>
+                                    <li><strong>Prepare specific questions</strong></li>
+                                </ul>
+                                <ul class="guide-list">
+                                    <li><strong>List all parties involved</strong></li>
+                                    <li><strong>Note previous legal actions</strong></li>
+                                    <li><strong>Define your desired outcome</strong></li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="acknowledgment-section">
+                            <div class="form-check">
+                                <input class="form-check-input acknowledgment-checkbox"
+                                       type="checkbox"
+                                       id="acknowledge"
+                                       required>
+                                <label class="form-check-label acknowledgment-label" for="acknowledge">
+                                    I understand that this appointment is subject to lawyer approval and
+                                    that consultation fees may apply
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="booking-buttons">
+                            <button type="submit" class="btn btn-booking-primary">
+                                Submit Booking Request
+                            </button>
+                            <a href="/appointments/available" class="btn btn-booking-secondary">
+                                Cancel
+                            </a>
+                        </div>
+
+                        <!-- hidden urgency field (removed from ui but kept for backend compatibility) -->
+                        <input type="hidden" name="urgencyLevel" value="MEDIUM">
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // character counter functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const textarea = document.getElementById('description');
+        const charCount = document.getElementById('charCount');
+
+        if (textarea && charCount) {
+            textarea.addEventListener('input', function() {
+                const count = this.value.length;
+                charCount.textContent = count;
+
+                // visual feedback when approaching limit
+                if (count > 900) {
+                    charCount.classList.add('near-limit');
+                } else {
+                    charCount.classList.remove('near-limit');
+                }
+            });
+        }
+
+        // form validation
+        const form = document.getElementById('bookingForm');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const description = document.getElementById('description').value.trim();
+                const acknowledge = document.getElementById('acknowledge').checked;
+
+                if (description.length < 20) {
+                    e.preventDefault();
+                    alert('Please provide a more detailed description of your legal matter (at least 20 characters).');
+                    document.getElementById('description').focus();
+                    return false;
+                }
+
+                if (!acknowledge) {
+                    e.preventDefault();
+                    alert('Please acknowledge the terms before submitting your booking request.');
+                    document.getElementById('acknowledge').focus();
+                    return false;
+                }
+
+                // loading state
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.textContent = 'Submitting Request...';
+                }
+
+                return true;
+            });
+        }
+    });
+</script>
+</body>
+</html>

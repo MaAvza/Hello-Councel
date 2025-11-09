@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelloCounsel - Create Blog Post</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        .form-header {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--olive-green) 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: var(--white);
+        }
+        .user-info-card {
+            background: linear-gradient(135deg, rgba(133, 159, 61, 0.1) 0%, rgba(133, 159, 61, 0.05) 100%);
+            border: 1px solid var(--olive-green);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .guidelines-section {
+            background: linear-gradient(135deg, rgba(108, 117, 125, 0.05) 0%, rgba(108, 117, 125, 0.02) 100%);
+            border-left: 4px solid var(--text-muted);
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+        <a class="navbar-brand brand-font fw-bold" href="/">HelloCounsel</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white" href="/content/feed">Q&A & Blog</a>
+            <a class="nav-link text-white" href="/profile">Dashboard</a>
+            <a class="nav-link text-white" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card-custom">
+                <div class="form-header">
+                    <h1 class="brand-font">Create a Blog Post</h1>
+                    <p>Share your legal expertise with the community</p>
+                </div>
+
+                <div class="card-body">
+                    <div class="user-info-card d-flex align-items-center">
+                        <div class="user-role-badge">LAWYER</div>
+                        <div class="user-details">
+                            <div class="user-name" th:text="${currentUser.fullName}"></div>
+                            <div class="user-identity" th:text="${currentUser.getRoleName()}"></div>
+                        </div>
+                    </div>
+
+                    <div class="guidelines-section">
+                        <div class="guidelines-title">Blog Post Guidelines</div>
+                        <ul class="guidelines-list">
+                            <li><strong>Educational Focus:</strong> Provide valuable legal insights</li>
+                            <li><strong>Professional Tone:</strong> Maintain accessibility</li>
+                            <li><strong>General Advice:</strong> Focus on general legal principles</li>
+                            <li><strong>Cite Sources:</strong> Reference relevant laws when applicable</li>
+                        </ul>
+                    </div>
+
+                    <form th:action="@{/content/create-blog}" method="post" id="blogForm" class="form-container">
+                        <!-- Title -->
+                        <div class="form-section">
+                            <label for="title" class="form-section-title">
+                                Blog Post Title <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="title"
+                                   name="title"
+                                   required
+                                   placeholder="Enter an engaging, descriptive title..."
+                                   maxlength="150">
+                            <div class="form-help">A compelling title helps readers understand what they'll learn</div>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="form-section">
+                            <label for="category" class="form-section-title">
+                                Legal Category <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Select a category...</option>
+                                <option value="Family Law">Family Law</option>
+                                <option value="Criminal Law">Criminal Law</option>
+                                <option value="Civil Rights">Civil Rights</option>
+                                <option value="Contract Law">Contract Law</option>
+                                <option value="Property Law">Property Law</option>
+                                <option value="Employment Law">Employment Law</option>
+                                <option value="Immigration Law">Immigration Law</option>
+                                <option value="Personal Injury">Personal Injury</option>
+                                <option value="Business Law">Business Law</option>
+                                <option value="Tax Law">Tax Law</option>
+                                <option value="Legal Technology">Legal Technology</option>
+                                <option value="General Legal Advice">General Legal Advice</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Summary -->
+                        <div class="form-section">
+                            <label for="summary" class="form-section-title">
+                                Summary <span class="text-danger">*</span>
+                            </label>
+                            <textarea class="form-control"
+                                      id="summary"
+                                      name="summary"
+                                      required
+                                      placeholder="Write a brief summary of what readers will learn..."
+                                      maxlength="500"
+                                      rows="3"></textarea>
+                            <div class="form-help">This summary appears in the content feed</div>
+                        </div>
+
+                        <!-- Content -->
+                        <div class="form-section">
+                            <label for="content" class="form-section-title">
+                                Blog Post Content <span class="text-danger">*</span>
+                            </label>
+                            <textarea class="form-control form-textarea"
+                                      id="content"
+                                      name="content"
+                                      required
+                                      placeholder="Write your blog post content here..."
+                                      rows="10"></textarea>
+                            <div class="form-help">
+                                <strong>Reminder:</strong> This content is for educational purposes only.
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-form-primary">
+                                Publish Blog Post
+                            </button>
+                            <button type="button" class="btn btn-form-secondary" onclick="goBack()">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // back navigation
+    function goBack() {
+        if (document.referrer.includes('/profile')) {
+            window.location.href = '/profile';
+        } else {
+            window.location.href = '/content/feed';
+        }
+    }
+
+    // form validation
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.getElementById('blogForm');
+
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const title = document.getElementById('title').value.trim();
+                const summary = document.getElementById('summary').value.trim();
+                const content = document.getElementById('content').value.trim();
+                const category = document.getElementById('category').value;
+
+                if (!title || !summary || !content || !category) {
+                    e.preventDefault();
+                    alert('Please fill in all required fields.');
+                    return false;
+                }
+
+                if (title.length < 10) {
+                    e.preventDefault();
+                    alert('Please provide a more descriptive title (at least 10 characters).');
+                    document.getElementById('title').focus();
+                    return false;
+                }
+
+                if (content.length < 200) {
+                    e.preventDefault();
+                    alert('Please provide more substantial content (at least 200 characters).');
+                    document.getElementById('content').focus();
+                    return false;
+                }
+
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.textContent = 'Publishing...';
+                }
+
+                return true;
+            });
+        }
+    });
+</script>
+</body>
+</html>

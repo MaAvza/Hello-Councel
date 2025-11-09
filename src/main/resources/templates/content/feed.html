@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelloCounsel - Q&A and Blog</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/feed.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+        <a class="navbar-brand brand-font fw-bold" href="/">HelloCounsel</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="/content/feed">Q&A & Blog</a>
+                </li>
+
+                <!-- Show login/register for unauthenticated users -->
+                <th:block th:if="${!isAuthenticated}">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/login">Login</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/register">Register</a>
+                    </li>
+                </th:block>
+
+                <!-- Show appropriate links for authenticated users -->
+                <th:block th:if="${isAuthenticated and currentUser != null}">
+                    <!-- Client-specific links -->
+                    <th:block th:if="${currentUser.getRoleName() == 'CLIENT'}">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/appointments/available">Book Appointment</a>
+                        </li>
+                    </th:block>
+
+                    <!-- Lawyer-specific links -->
+                    <th:block th:if="${currentUser.getRoleName() == 'LAWYER'}">
+                        <li class="nav-item">
+                            <a class="nav-link" href="/appointments/manage">Manage Appointments</a>
+                        </li>
+                    </th:block>
+
+                    <!-- Common authenticated user links -->
+                    <li class="nav-item">
+                        <a class="nav-link" href="/profile">Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/logout">Logout</a>
+                    </li>
+                </th:block>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<div class="content-feed-container">
+    <!-- Header Section -->
+    <div class="header-section">
+        <h1 class="brand-font">HelloCounsel Q&A & Blog</h1>
+        <p>Expert legal insights and community questions</p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+        <div class="user-info">
+            <th:block th:if="${isAuthenticated and currentUser != null}">
+                <span>
+                    Welcome back, <strong th:text="${currentUser.fullName}">User</strong>
+                    <span th:if="${currentUser.getRoleName() == 'CLIENT' and remainingQuestions != null}"
+                          th:text="'(' + ${remainingQuestions} + ' questions remaining today)'"></span>
+                </span>
+            </th:block>
+            <th:block th:unless="${isAuthenticated}">
+                <span>
+                    <a href="/login" class="btn btn-primary-custom">Login</a> or
+                    <a href="/register" class="btn btn-primary-custom">Register</a> to participate
+                </span>
+            </th:block>
+        </div>
+
+        <div class="action-buttons" th:if="${isAuthenticated}">
+            <a th:if="${canPostQuestions and currentUser.getRoleName() == 'CLIENT'}"
+               href="/content/ask-question" class="btn btn-primary-custom">Ask Question</a>
+            <a th:if="${canPostBlogs and currentUser.getRoleName() == 'LAWYER'}"
+               href="/content/create-blog" class="btn btn-primary-custom">Write Blog Post</a>
+        </div>
+    </div>
+
+    <!-- Content Feed -->
+    <!-- Blog Posts Section -->
+    <div th:if="${blogPosts != null and !blogPosts.isEmpty()}" class="mb-4">
+        <h3 class="text-primary-custom mb-3">Recent Blog Posts</h3>
+        <div th:each="post : ${blogPosts}" class="content-item">
+            <span class="content-type-badge blog-badge">Blog Post</span>
+
+            <div class="author-info">
+                <span class="author-name" th:text="${post.author?.fullName}"></span>
+                <span class="author-details">Legal Professional</span>
+            </div>
+
+            <h2 class="content-title" th:text="${post.title}"></h2>
+            <div class="content-summary" th:text="${post.summary}"></div>
+            <div class="content-text">
+                <div class="content-preview" th:id="'preview-' + ${post.id}"
+                     th:utext="${#strings.length(post.content) > 300 ? #strings.substring(post.content, 0, 300) + '...' : post.content}"></div>
+                <div class="content-full" th:id="'full-' + ${post.id}" style="display: none;"
+                     th:utext="${post.content}"></div>
+            </div>
+            <div th:if="${#strings.length(post.content) > 300}" class="mt-2">
+                <button class="btn btn-link p-0 text-primary-custom read-more-btn"
+                        th:data-post-id="${post.id}"
+                        th:id="'btn-' + ${post.id}">Read More →</button>
+            </div>
+            <div class="content-footer">
+                <div>
+                    <span class="category-tag" th:text="${post.category}"></span>
+                    <span class="timestamp" th:text="${#temporals.format(post.publishDate, 'MMM dd, yyyy HH:mm')}"></span>
+                </div>
+
+                <!-- Annotation buttons for clients only -->
+                <div class="annotation-controls" th:if="${isAuthenticated and currentUser != null and currentUser.getRoleName() == 'CLIENT'}">
+                    <button class="annotation-btn helpful" type="button"
+                            th:onclick="'annotateBlog(' + ${post.id} + ', true)'">
+                        Helpful <span th:id="'helpful-count-' + ${post.id}" class="count-display">0</span>
+                    </button>
+                    <button class="annotation-btn not-helpful" type="button"
+                            th:onclick="'annotateBlog(' + ${post.id} + ', false)'">
+                        Not Helpful <span th:id="'not-helpful-count-' + ${post.id}" class="count-display">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Questions Section -->
+    <div th:if="${questions != null and !questions.isEmpty()}" class="mb-4">
+        <h3 class="text-primary-custom mb-3">Recent Questions</h3>
+        <div th:each="question : ${questions}" class="content-item">
+            <span class="content-type-badge question-badge">Question</span>
+
+            <div class="author-info">
+                <span class="author-name" th:text="${question.author?.fullName}"></span>
+                <span class="author-details">Client</span>
+            </div>
+
+            <h2 class="content-title" th:text="${question.title}"></h2>
+            <div class="content-text" th:text="${question.content}"></div>
+
+            <!-- Lawyer Response -->
+            <div th:if="${question.lawyerResponse != null and !#strings.isEmpty(question.lawyerResponse)}" class="question-response">
+                <div class="response-label">Lawyer Response</div>
+                <div th:text="${question.lawyerResponse}"></div>
+                <div class="timestamp" th:text="'Answered on ' + ${#temporals.format(question.answeredDate, 'MMM dd, yyyy HH:mm')}"></div>
+            </div>
+
+            <!-- Answer Form for Lawyers -->
+            <div th:if="${currentUser != null and currentUser.getRoleName() == 'LAWYER' and (question.lawyerResponse == null or #strings.isEmpty(question.lawyerResponse))}"
+                 class="answer-form">
+                <form th:action="@{'/content/answer-question/' + ${question.id}}" method="post">
+                    <label th:for="'lawyer-response-' + ${question.id}" class="form-label">
+                        <strong>Your Legal Response:</strong>
+                    </label>
+                    <textarea th:id="'lawyer-response-' + ${question.id}"
+                              name="response"
+                              class="form-control"
+                              placeholder="Provide your professional legal response..."
+                              required
+                              rows="4"></textarea>
+                    <div class="mt-3">
+                        <button type="submit" class="btn btn-primary-custom">Submit Answer</button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="content-footer">
+                <div>
+                    <span class="category-tag" th:text="${question.category}"></span>
+                    <span class="timestamp" th:text="${#temporals.format(question.askedDate, 'MMM dd, yyyy HH:mm')}"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- No Content Message -->
+    <div th:if="${(blogPosts == null or blogPosts.isEmpty()) and (questions == null or questions.isEmpty())}" class="no-content">
+        <h3>No content available yet</h3>
+        <p>Be the first to contribute to our legal community!</p>
+        <div th:if="${isAuthenticated}">
+            <a th:if="${canPostQuestions}" href="/content/ask-question" class="btn btn-primary-custom">Ask the First Question</a>
+            <a th:if="${canPostBlogs}" href="/content/create-blog" class="btn btn-primary-custom">Write the First Blog Post</a>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    /**
+     * Handles blog post annotation (helpful/not helpful) submission.
+     * @param {number} blogPostId - The ID of the blog post to annotate
+     * @param {boolean} helpful - Whether the annotation is helpful (true) or not helpful (false)
+     */
+    function annotateBlog(blogPostId, helpful) {
+        if (blogPostId == null || isNaN(blogPostId)) {
+            console.error('Invalid blogPostId:', blogPostId);
+            alert('Error: Unable to process your feedback. Please refresh the page and try again.');
+            return;
+        }
+
+        fetch('/content/annotate-blog/' + blogPostId, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/x-www-form-urlencoded',
+            },
+            body: 'helpful=' + helpful
+        })
+            .then(response => response.text())
+            .then(data => {
+                if (data.startsWith('success:')) {
+                    const counts = data.substring(8).split(',');
+                    const helpfulElement = document.getElementById('helpful-count-' + blogPostId);
+                    const notHelpfulElement = document.getElementById('not-helpful-count-' + blogPostId);
+
+                    if (helpfulElement && notHelpfulElement) {
+                        helpfulElement.textContent = counts[0] || '0';
+                        notHelpfulElement.textContent = counts[1] || '0';
+                    } else {
+                        console.error('Could not find count elements for blog post:', blogPostId);
+                    }
+                } else {
+                    const errorMessage = data.startsWith('error:') ? data.substring(6) : data;
+                    alert('Error: ' + errorMessage);
+                }
+            })
+            .catch(error => {
+                console.error('Network error:', error);
+                alert('An error occurred while submitting your feedback. Please check your connection and try again.');
+            });
+    }
+
+    /**
+     * Toggles between preview and full content for blog posts
+     */
+    function toggleContent(postId) {
+        const preview = document.getElementById('preview-' + postId);
+        const full = document.getElementById('full-' + postId);
+        const btn = document.getElementById('btn-' + postId);
+
+        if (preview.style.display === 'none') {
+            // Show preview, hide full
+            preview.style.display = 'block';
+            full.style.display = 'none';
+            btn.textContent = 'Read More →';
+        } else {
+            // Show full, hide preview
+            preview.style.display = 'none';
+            full.style.display = 'block';
+            btn.textContent = '← Read Less';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add click handlers to all read more buttons
+        document.querySelectorAll('.read-more-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const postId = this.getAttribute('data-post-id');
+                toggleContent(postId);
+            });
+        });
+    });
+
+    document.addEventListener('DOMContentLoaded', function() {
+        console.log('Feed page loaded successfully');
+    });
+</script>
+</body>
+</html>

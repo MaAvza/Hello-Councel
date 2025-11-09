@@ -1,0 +1,314 @@
+/* Import base styles */
+@import url('style.css');
+
+/* Content Feed Container */
+.content-feed-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+/* Header Section */
+.header-section {
+    text-align: center;
+    padding: 3rem 0 2rem;
+    background: linear-gradient(135deg, var(--cream) 0%, var(--white) 100%);
+    border-radius: 20px;
+    margin-bottom: 2rem;
+}
+
+.header-section h1 {
+    color: var(--forest-green);
+    margin-bottom: 0.5rem;
+}
+
+.header-section p {
+    color: var(--text-muted);
+    font-size: 1.2rem;
+}
+
+/* Action Bar */
+.action-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin-bottom: 2rem;
+}
+
+.user-info {
+    font-size: 1rem;
+    color: var(--dark-charcoal);
+}
+
+.action-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* Content Items */
+.content-item {
+    background: var(--white);
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.content-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px rgba(0,0,0,0.12);
+}
+
+/* Content Type Badge */
+.content-type-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-size: 0.75em;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.blog-badge {
+    background: linear-gradient(135deg, var(--forest-green), var(--olive-green));
+    color: var(--white);
+}
+
+.question-badge {
+    background: linear-gradient(135deg, var(--olive-green), var(--cream));
+    color: var(--dark-charcoal);
+    border: 1px solid var(--olive-green);
+}
+
+/* Author Info */
+.author-info {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 0.95em;
+    gap: 12px;
+}
+
+.author-name {
+    font-weight: 600;
+    color: var(--dark-charcoal);
+    font-size: 1rem;
+}
+
+.author-details {
+    color: var(--text-muted);
+    font-style: italic;
+    font-size: 0.9rem;
+}
+
+/* Content Title */
+.content-title {
+    color: var(--forest-green);
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+/* Content Text */
+.content-text {
+    color: var(--dark-charcoal);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.content-summary {
+    color: var(--text-muted);
+    font-style: italic;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+/* Question Response */
+.question-response {
+    background: linear-gradient(135deg, rgba(49, 81, 30, 0.05) 0%, rgba(49, 81, 30, 0.02) 100%);
+    border-left: 4px solid var(--forest-green);
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+    border-radius: 0 10px 10px 0;
+}
+
+.response-label {
+    font-weight: 600;
+    color: var(--forest-green);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    font-size: 1.1em;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid var(--olive-green);
+    padding-bottom: 8px;
+}
+
+/* Answer Form */
+.answer-form {
+    background: rgba(133, 159, 61, 0.05);
+    padding: 1.5rem;
+    border-radius: 10px;
+    margin-top: 1.5rem;
+}
+
+/* Content Footer */
+.content-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+/* Category Tag */
+.category-tag {
+    display: inline-block;
+    background: var(--olive-green);
+    color: var(--white);
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+    margin-right: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+/* Timestamp */
+.timestamp {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+}
+
+/* Annotation Controls */
+.annotation-controls {
+    display: flex;
+    gap: 1rem;
+}
+
+.annotation-btn {
+    background: var(--white);
+    border: 2px solid var(--light-gray);
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 0.85em;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: all 0.3s ease;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.annotation-btn:hover {
+    background: var(--cream);
+    border-color: var(--olive-green);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.annotation-btn.helpful {
+    color: var(--forest-green);
+}
+
+.annotation-btn.not-helpful {
+    color: var(--text-muted);
+}
+
+.count-display {
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+/* No Content Message */
+.no-content {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: var(--white);
+    border-radius: 15px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.no-content h3 {
+    color: var(--forest-green);
+    margin-bottom: 1rem;
+}
+
+.no-content p {
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 768px) {
+    .content-feed-container {
+        padding: 1rem;
+    }
+
+    .action-bar {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+    }
+
+    .content-item {
+        padding: 1.5rem;
+    }
+
+    .content-title {
+        font-size: 1.5rem;
+    }
+
+    .content-footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .annotation-controls {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+.role-icon {
+    display: none !important;
+}
+
+.btn-link {
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-link:hover {
+    text-decoration: underline;
+    transform: translateX(3px);
+}
+
+.content-preview, .content-full {
+    line-height: 1.8;
+    text-align: justify;
+}
+
+.content-full {
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

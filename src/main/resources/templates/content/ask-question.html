@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ask Question - HelloCounsel</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+    <style>
+        .form-header {
+            background: linear-gradient(135deg, var(--forest-green) 0%, var(--olive-green) 100%);
+            padding: 2.5rem 2rem;
+            text-align: center;
+            color: var(--white);
+        }
+        .user-info-card {
+            background: linear-gradient(135deg, rgba(133, 159, 61, 0.1) 0%, rgba(133, 159, 61, 0.05) 100%);
+            border: 1px solid var(--olive-green);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+        }
+        .guidelines-section {
+            background: linear-gradient(135deg, rgba(108, 117, 125, 0.05) 0%, rgba(108, 117, 125, 0.02) 100%);
+            border-left: 4px solid var(--text-muted);
+            border-radius: 0 8px 8px 0;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-dark navbar-custom">
+    <div class="container">
+        <a class="navbar-brand brand-font fw-bold" href="/">HelloCounsel</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white" href="/content/feed">Q&A & Blog</a>
+            <a class="nav-link text-white" href="/profile">Dashboard</a>
+            <a class="nav-link text-white" href="/logout">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card-custom">
+                <div class="form-header">
+                    <h1 class="brand-font">Ask a Question</h1>
+                    <p>Get expert legal advice from qualified professionals</p>
+                </div>
+
+                <div class="card-body">
+                    <!-- User info and remaining questions -->
+                    <div class="user-info-card d-flex align-items-center">
+                        <div class="user-role-badge">CLIENT</div>
+                        <div class="user-details">
+                            <div class="user-name" th:text="${currentUser.fullName}"></div>
+                            <div class="user-identity" th:text="${currentUser.email}"></div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info">
+                        <strong>Questions remaining today:</strong> <span th:text="${remainingQuestions}">0</span>
+                    </div>
+
+                    <!-- Guidelines -->
+                    <div class="guidelines-section">
+                        <div class="guidelines-title">Question Guidelines</div>
+                        <ul class="guidelines-list">
+                            <li><strong>Be Specific:</strong> Provide detailed context and relevant facts</li>
+                            <li><strong>Include Jurisdiction:</strong> Mention your location if relevant</li>
+                            <li><strong>Avoid Personal Info:</strong> Don't include sensitive personal details</li>
+                            <li><strong>General Advice:</strong> Responses are for educational purposes only</li>
+                        </ul>
+                    </div>
+
+                    <!-- Error Messages -->
+                    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+                    <form th:action="@{/content/ask-question}" method="post" id="questionForm" class="form-container">
+                        <!-- Question Title -->
+                        <div class="form-section">
+                            <label for="title" class="form-section-title">
+                                Question Title <span class="text-danger">*</span>
+                            </label>
+                            <input type="text"
+                                   class="form-control"
+                                   id="title"
+                                   name="title"
+                                   required
+                                   placeholder="Brief, clear description of your legal question..."
+                                   maxlength="150">
+                            <div class="form-help">A clear title helps lawyers understand your question quickly</div>
+                        </div>
+
+                        <!-- Category -->
+                        <div class="form-section">
+                            <label for="category" class="form-section-title">
+                                Legal Category <span class="text-danger">*</span>
+                            </label>
+                            <select class="form-select" id="category" name="category" required>
+                                <option value="">Select a category...</option>
+                                <option value="Family Law">Family Law</option>
+                                <option value="Criminal Law">Criminal Law</option>
+                                <option value="Civil Rights">Civil Rights</option>
+                                <option value="Contract Law">Contract Law</option>
+                                <option value="Property Law">Property Law</option>
+                                <option value="Employment Law">Employment Law</option>
+                                <option value="Immigration Law">Immigration Law</option>
+                                <option value="Personal Injury">Personal Injury</option>
+                                <option value="Business Law">Business Law</option>
+                                <option value="Tax Law">Tax Law</option>
+                                <option value="Legal Technology">Legal Technology</option>
+                                <option value="General Legal Advice">General Legal Advice</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+
+                        <!-- Question Content -->
+                        <div class="form-section">
+                            <label for="content" class="form-section-title">
+                                Question Details <span class="text-danger">*</span>
+                            </label>
+                            <textarea class="form-control form-textarea"
+                                      id="content"
+                                      name="content"
+                                      required
+                                      placeholder="Provide detailed information about your legal question..."
+                                      rows="8"
+                                      maxlength="2000"></textarea>
+                            <div class="form-help">
+                                <strong>Include:</strong> Background information, specific circumstances, timeline, what you've already tried, and what outcome you're seeking.
+                            </div>
+                        </div>
+
+                        <div class="form-buttons">
+                            <button type="submit" class="btn btn-form-primary">
+                                Submit Question
+                            </button>
+                            <button type="button" class="btn btn-form-secondary" onclick="goBack()">
+                                Cancel
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    /**
+     * Handles navigation back to previous page or default location.
+     */
+    function goBack() {
+        if (document.referrer.includes('/profile')) {
+            window.location.href = '/profile';
+        } else {
+            window.location.href = '/content/feed';
+        }
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        // Character counter functionality
+        const textarea = document.getElementById('content');
+        const charCount = document.getElementById('charCount');
+
+        if (textarea && charCount) {
+            textarea.addEventListener('input', function() {
+                const count = this.value.length;
+                charCount.textContent = count;
+
+                // Visual feedback when approaching limit
+                if (count > 1800) {
+                    charCount.classList.add('near-limit');
+                } else {
+                    charCount.classList.remove('near-limit');
+                }
+            });
+        }
+
+        // Form validation
+        const form = document.getElementById('questionForm');
+        if (form) {
+            form.addEventListener('submit', function(e) {
+                const title = document.getElementById('title').value.trim();
+                const content = document.getElementById('content').value.trim();
+                const category = document.getElementById('category').value;
+
+                if (title.length < 10) {
+                    e.preventDefault();
+                    alert('Please provide a more descriptive title (at least 10 characters).');
+                    document.getElementById('title').focus();
+                    return false;
+                }
+
+                if (content.length < 50) {
+                    e.preventDefault();
+                    alert('Please provide more details about your question (at least 50 characters).');
+                    document.getElementById('content').focus();
+                    return false;
+                }
+
+                if (!category) {
+                    e.preventDefault();
+                    alert('Please select a legal category for your question.');
+                    document.getElementById('category').focus();
+                 return false;
+                }
+
+                // Loading state
+                const submitBtn = form.querySelector('button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.classList.add('btn-loading');
+                    submitBtn.textContent = 'Submitting Question...';
+                }
+
+                return true;
+            });
+        }
+    });
+</script>
+</body>
+</html>

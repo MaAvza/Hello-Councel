@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HelloCounsel - Lawyer Dashboard</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-custom">
+  <div class="container">
+    <a class="navbar-brand brand-font text-white" href="/">HelloCounsel</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link text-white" href="/content/feed">Q&A & Blog</a>
+        </li>
+
+        <!-- Lawyer Navigation -->
+        <th:block th:if="${isAuthenticated and currentUser != null and currentUser.role.name() == 'LAWYER'}">
+          <li class="nav-item">
+            <a class="nav-link text-white" href="/content/create-blog">Write Blog</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="/appointments/manage">Manage Appointments</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white active" href="/profile">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link text-white" href="/logout">Logout</a>
+          </li>
+        </th:block>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container mt-4">
+  <!-- Success/Error Messages -->
+  <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+  <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+  <!-- Profile Header -->
+  <div class="card-custom mb-4">
+    <div class="card-body">
+      <div class="d-flex align-items-center">
+        <div class="me-3" style="font-size: 3rem;"></div>
+        <div>
+          <h2 class="mb-1 text-primary-custom" th:text="${currentUser.fullName}">Lawyer Name</h2>
+          <p class="mb-1" th:text="${userProfile != null and userProfile.specialization != null ? userProfile.specialization : 'Legal Professional'}">Legal Professional</p>
+          <small class="text-muted">
+            <span th:text="${userProfile != null and userProfile.yearsExperience != null ? userProfile.yearsExperience : 'Experienced'}">Experienced</span> years experience
+          </small>
+          <br>
+          <small class="text-muted">Member since <span th:text="${#temporals.format(currentUser.registrationDate, 'MMMM yyyy')}"></span></small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row">
+    <!-- Quick Actions -->
+    <div class="col-md-8">
+      <div class="card-custom mb-4">
+        <div class="card-body">
+          <h4 class="text-primary-custom mb-3">Quick Actions</h4>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <a href="/content/create-blog" class="btn btn-primary-custom w-100">
+                Write Blog Post
+              </a>
+            </div>
+            <div class="col-md-6 mb-3">
+              <a href="/content/feed" class="btn btn-primary-custom w-100">
+                Answer Questions
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Content Management -->
+      <div class="card-custom mb-4">
+        <div class="card-body">
+          <h4 class="text-primary-custom mb-3">My Content</h4>
+
+          <!-- Published Blog Posts -->
+          <div class="mb-4">
+            <h6 class="text-muted">Published Blog Posts (<span th:text="${#lists.size(blogPosts)}">0</span>)</h6>
+            <div th:if="${#lists.isEmpty(blogPosts)}" class="text-muted small">
+              No published blog posts yet. <a href="/content/create-blog">Create your first post!</a>
+            </div>
+            <div th:if="${!#lists.isEmpty(blogPosts)}">
+              <div th:each="post : ${blogPosts}" class="border-start border-3 border-success ps-3 mb-2">
+                <strong th:text="${post.title}"></strong>
+                <small class="text-muted d-block" th:text="'Published ' + ${#temporals.format(post.publishDate, 'MMM dd, yyyy')}"></small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unanswered Questions -->
+      <div class="card-custom mb-4">
+        <div class="card-body">
+          <h4 class="text-primary-custom mb-3">Questions Awaiting Your Expertise</h4>
+          <div th:if="${#lists.isEmpty(unansweredQuestions)}" class="text-muted">
+            No unanswered questions at the moment.
+          </div>
+          <div th:if="${!#lists.isEmpty(unansweredQuestions)}">
+            <div th:each="question : ${unansweredQuestions}" class="border rounded p-3 mb-3">
+              <div class="d-flex justify-content-between align-items-start">
+                <div>
+                  <h6 th:text="${question.title}"></h6>
+                  <p class="text-muted small mb-2" th:text="${#strings.abbreviate(question.content, 100)}"></p>
+                  <span class="badge bg-secondary" th:text="${question.category}"></span>
+                  <small class="text-muted ms-2" th:text="'Asked ' + ${#temporals.format(question.askedDate, 'MMM dd')}"></small>
+                </div>
+                <a href="/content/feed" class="btn btn-sm btn-primary-custom">Answer</a>
+              </div>
+            </div>
+            <div class="text-center">
+              <a href="/content/feed" class="btn btn-outline-primary">View All Questions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="col-md-4">
+      <!-- Profile Stats -->
+      <div class="card-custom mb-4">
+        <div class="card-body">
+          <h5 class="text-primary-custom mb-3">Profile Statistics</h5>
+          <div class="row text-center">
+            <div class="col-6">
+              <div class="border-end">
+                <h4 class="text-primary-custom mb-1" th:text="${#lists.size(blogPosts)}">0</h4>
+                <small class="text-muted">Blog Posts</small>
+              </div>
+            </div>
+            <div class="col-6">
+              <h4 class="text-primary-custom mb-1" th:text="${unansweredQuestionsCount}">0</h4>
+              <small class="text-muted">Questions to Answer</small>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Admin Panel Link -->
+      <div class="card-custom mb-4">
+        <div class="card-body">
+          <h5 class="text-primary-custom mb-3">Admin Tools</h5>
+          <div class="d-grid">
+            <a href="/profile/admin" class="btn btn-outline-primary">
+              Admin Overview
+            </a>
+          </div>
+          <div class="text-muted mt-2">
+            <small>Manage platform content and review system activity</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Tips -->
+      <div class="card-custom mb-4">
+        <div class="card-body">
+          <h5 class="text-primary-custom mb-3">Tips</h5>
+          <ul class="list-unstyled small">
+            <li class="mb-2"> <strong>Regular posting</strong> builds your reputation</li>
+            <li class="mb-2"> <strong>Answer questions</strong> to help the community</li>
+            <li class="mb-2"> <strong>Share expertise</strong> in your specialization</li>
+            <li class="mb-2"> <strong>Review content</strong> regularly for quality</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

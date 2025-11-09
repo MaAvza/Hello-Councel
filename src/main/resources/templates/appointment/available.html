@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelloCounsel - Available Appointments</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/style.css" rel="stylesheet">
+</head>
+<body>
+<!-- Navigation -->
+<nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+        <a class="navbar-brand brand-font text-white" href="/">HelloCounsel</a>
+        <div class="navbar-nav ms-auto">
+            <a class="nav-link text-white" href="/content/feed">Q&A & Blog</a>
+            <a class="nav-link text-white" href="/appointments/available">Appointments</a>
+            <th:block th:if="${isAuthenticated}">
+                <a class="nav-link text-white" href="/profile">Dashboard</a>
+                <a class="nav-link text-white" href="/logout">Logout</a>
+            </th:block>
+            <th:block th:unless="${isAuthenticated}">
+                <a class="nav-link text-white" href="/login">Login</a>
+                <a class="nav-link text-white" href="/register">Register</a>
+            </th:block>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-5">
+    <!-- Header -->
+    <div class="text-center mb-5">
+        <h1 class="brand-font page-title">Available Appointments</h1>
+        <p class="page-subtitle">Book a consultation with our qualified legal professionals</p>
+    </div>
+
+    <!-- Success/Error Messages -->
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <!-- Authentication Notice -->
+    <div th:unless="${isAuthenticated}" class="alert alert-info">
+        <h6><strong>Note:</strong></h6>
+        <p class="mb-0">
+            You need to <a href="/login" class="alert-link">login</a> or
+            <a href="/register" class="alert-link">register</a> as a client to book appointments.
+        </p>
+    </div>
+
+    <!-- Not a client notice -->
+    <div th:if="${isAuthenticated and !canBook}" class="alert alert-warning">
+        <h6><strong>Lawyer Account:</strong></h6>
+        <p class="mb-0">
+            You're logged in as a lawyer. Only clients can book appointments.
+            <a href="/appointments/manage" class="alert-link">Manage your time slots here</a>.
+        </p>
+    </div>
+
+    <!-- Available Time Slots -->
+    <div class="row">
+        <div class="col-12">
+            <div th:if="${#lists.isEmpty(availableSlots)}" class="text-center py-5">
+                <div class="card-custom">
+                    <div class="card-body">
+                        <h4 class="text-muted mb-3">No Available Appointments</h4>
+                        <p class="text-muted">
+                            There are currently no available appointment slots.
+                            Please check back later or contact us directly.
+                        </p>
+                        <a href="/content/feed" class="btn btn-primary-custom">Browse Q&A Instead</a>
+                    </div>
+                </div>
+            </div>
+
+            <div th:if="${!#lists.isEmpty(availableSlots)}">
+                <h4 class="mb-4 text-dark">Available Time Slots</h4>
+
+                <div class="row">
+                    <div th:each="slot : ${availableSlots}" class="col-md-6 col-lg-4 mb-4">
+                        <div class="card time-slot-card h-100">
+                            <div class="card-body">
+                                <!-- lawyer info - removed icon, improved text visibility -->
+                                <div class="d-flex align-items-center mb-3">
+                                    <div>
+                                        <h6 class="mb-0 lawyer-name" th:text="${slot.lawyer.fullName}"></h6>
+                                        <small class="text-muted" th:text="${slot.lawyer.identityDisplay}"></small>
+                                    </div>
+                                </div>
+
+                                <!-- time details - removed icons, improved readability -->
+                                <div class="mb-3">
+                                    <div class="d-flex align-items-center mb-2">
+                                        <strong class="text-dark" th:text="${#temporals.format(slot.startTime, 'EEEE, MMM dd, yyyy')}"></strong>
+                                    </div>
+                                    <div class="d-flex align-items-center mb-2">
+                                        <span class="text-dark" th:text="${#temporals.format(slot.startTime, 'HH:mm')} + ' - ' + ${#temporals.format(slot.endTime, 'HH:mm')}"></span>
+                                    </div>
+                                    <div class="d-flex align-items-center">
+                                        <span class="text-muted" th:text="${slot.durationMinutes} + ' minutes'"></span>
+                                    </div>
+                                </div>
+
+                                <!-- notes -->
+                                <div th:if="${slot.notes}" class="mb-3">
+                                    <small class="text-muted">
+                                        <strong>Note:</strong> <span th:text="${slot.notes}"></span>
+                                    </small>
+                                </div>
+
+                                <!-- book button -->
+                                <div class="d-grid">
+                                    <a th:if="${canBook}"
+                                       th:href="@{'/appointments/book/' + ${slot.id}}"
+                                       class="btn btn-primary-custom">
+                                        Book This Slot
+                                    </a>
+                                    <button th:unless="${canBook}"
+                                            class="btn btn-secondary"
+                                            disabled>
+                                        Login Required
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-custom mt-5">
+        <div class="card-body">
+            <h5 class="text-primary-custom mb-3">How Appointment Booking Works</h5>
+            <div class="row">
+                <div class="col-md-3 text-center mb-3">
+                    <div class="mb-2">
+                        <span class="step-number">1</span>
+                    </div>
+                    <h6 class="step-text">Choose Time Slot</h6>
+                    <small class="text-muted">Browse available slots from qualified lawyers</small>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <div class="mb-2">
+                        <span class="step-number">2</span>
+                    </div>
+                    <h6 class="step-text">Submit Request</h6>
+                    <small class="text-muted">Provide details about your legal matter</small>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <div class="mb-2">
+                        <span class="step-number">3</span>
+                    </div>
+                    <h6 class="step-text">Wait for Approval</h6>
+                    <small class="text-muted">Lawyer reviews and confirms your appointment</small>
+                </div>
+                <div class="col-md-3 text-center mb-3">
+                    <div class="mb-2">
+                        <span class="step-number">4</span>
+                    </div>
+                    <h6 class="step-text">Meet & Discuss</h6>
+                    <small class="text-muted">Attend your consultation at the scheduled time</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- contact info -->
+    <div class="card-custom mt-4">
+        <div class="card-body text-center">
+            <h6 class="text-primary-custom mb-3">Need Immediate Help?</h6>
+            <p class="mb-0">
+                For urgent legal matters, you can also
+                <a href="/content/ask-question" class="text-primary-custom">ask a question</a>
+                in our Q&A section for general advice.
+            </p>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

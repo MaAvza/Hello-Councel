@@ -1,0 +1,393 @@
+.book-page-title {
+    color: var(--dark-charcoal) !important;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+}
+
+.book-page-subtitle {
+    color: var(--text-muted) !important;
+    font-size: 1.1rem;
+}
+
+/* header styling for appointment booking */
+.book-header {
+    background: linear-gradient(135deg, var(--forest-green) 0%, var(--olive-green) 100%);
+    color: white;
+    padding: 2rem;
+    border-radius: 15px 15px 0 0;
+    text-align: center;
+}
+
+.book-header h1 {
+    color: white !important;
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+}
+
+.book-header p {
+    color: rgba(255, 255, 255, 0.9) !important;
+    margin-bottom: 0;
+    font-size: 1.1rem;
+}
+
+/* time slot information card */
+.time-slot-info {
+    background: linear-gradient(135deg, rgba(49, 81, 30, 0.1) 0%, rgba(49, 81, 30, 0.05) 100%);
+    border: 2px solid var(--forest-green);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.time-slot-info h6 {
+    color: var(--forest-green) !important;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.slot-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.slot-detail-item {
+    margin-bottom: 0.5rem;
+}
+
+.slot-detail-label {
+    font-weight: 600;
+    color: var(--dark-charcoal);
+}
+
+.slot-detail-value {
+    color: var(--text-muted);
+}
+
+.lawyer-info {
+    background: rgba(133, 159, 61, 0.1);
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.lawyer-name {
+    color: var(--forest-green) !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+.lawyer-specialization {
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+/* client information display */
+.client-info {
+    background: linear-gradient(135deg, rgba(133, 159, 61, 0.1) 0%, rgba(133, 159, 61, 0.05) 100%);
+    border: 1px solid var(--olive-green);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.client-role-badge {
+    background: var(--olive-green);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 15px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.client-details {
+    margin-left: 1rem;
+}
+
+.client-name {
+    font-weight: 600;
+    color: var(--dark-charcoal);
+    margin-bottom: 0.2rem;
+}
+
+.client-email {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* form styling */
+.booking-form {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 2rem;
+}
+
+.form-section {
+    margin-bottom: 2rem;
+}
+
+.form-section-title {
+    color: var(--forest-green);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.description-textarea {
+    min-height: 150px;
+    border: 2px solid var(--light-gray);
+    border-radius: 8px;
+    padding: 1rem;
+    font-family: 'Mulish', sans-serif;
+    line-height: 1.6;
+    resize: vertical;
+}
+
+.description-textarea:focus {
+    border-color: var(--olive-green);
+    box-shadow: 0 0 0 0.2rem rgba(133, 159, 61, 0.25);
+    outline: none;
+}
+
+/* character counter */
+.char-counter-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.5rem;
+}
+
+.char-counter {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.char-counter.near-limit {
+    color: #dc3545;
+}
+
+/* form help text */
+.form-help {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 0.5rem;
+    line-height: 1.4;
+}
+
+.form-help strong {
+    color: var(--dark-charcoal);
+}
+
+/* preparation guidelines */
+.preparation-guide {
+    background: linear-gradient(135deg, rgba(248, 249, 250, 1) 0%, rgba(233, 236, 239, 1) 100%);
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.guide-title {
+    color: var(--forest-green);
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.guide-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.guide-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.guide-list li {
+    margin-bottom: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    position: relative;
+    padding-left: 1.2rem;
+}
+
+.guide-list li:before {
+    content: "•";
+    color: var(--olive-green);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+.guide-list strong {
+    color: var(--dark-charcoal);
+}
+
+/* acknowledgment section */
+.acknowledgment-section {
+    background: rgba(255, 193, 7, 0.1);
+    border: 1px solid #ffc107;
+    border-radius: 8px;
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+.acknowledgment-checkbox {
+    margin-right: 0.5rem;
+    transform: scale(1.1);
+}
+
+.acknowledgment-label {
+    color: var(--dark-charcoal);
+    font-size: 0.95rem;
+    cursor: pointer;
+    line-height: 1.4;
+}
+
+/* button styling */
+.booking-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.btn-booking-primary {
+    background: linear-gradient(135deg, var(--forest-green) 0%, var(--olive-green) 100%);
+    border: none;
+    color: white;
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-booking-primary:hover {
+    background: linear-gradient(135deg, var(--olive-green) 0%, var(--forest-green) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(26, 26, 25, 0.2);
+    color: white;
+}
+
+.btn-booking-secondary {
+    background: transparent;
+    border: 2px solid var(--text-muted);
+    color: var(--text-muted);
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn-booking-secondary:hover {
+    background: var(--text-muted);
+    color: white;
+    text-decoration: none;
+}
+
+/* important notices */
+.important-notice {
+    background: linear-gradient(135deg, rgba(255, 193, 7, 0.1) 0%, rgba(255, 193, 7, 0.05) 100%);
+    border-left: 4px solid #ffc107;
+    border-radius: 0 8px 8px 0;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.notice-title {
+    color: #856404;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.notice-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.notice-list li {
+    margin-bottom: 0.3rem;
+    color: #856404;
+    font-size: 0.9rem;
+    position: relative;
+    padding-left: 1.5rem;
+}
+
+.notice-list li:before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    font-weight: bold;
+}
+
+.notice-list strong {
+    color: #664900;
+}
+
+/* loading state */
+.btn-loading {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.btn-loading:hover {
+    transform: none !important;
+    box-shadow: none !important;
+}
+
+/* responsive design */
+@media (max-width: 768px) {
+    .slot-details {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+
+    .guide-columns {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .booking-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .btn-booking-primary,
+    .btn-booking-secondary {
+        width: 100%;
+        max-width: 300px;
+    }
+
+    .book-header {
+        padding: 1.5rem;
+    }
+
+    .book-header h1 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .booking-form {
+        padding: 1rem;
+    }
+
+    .time-slot-info,
+    .client-info {
+        padding: 1rem;
+    }
+
+    .preparation-guide {
+        padding: 1rem;
+    }
+}
