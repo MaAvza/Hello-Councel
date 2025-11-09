@@ -1,8 +1,4 @@
 # HelloCounsel - Legal Consultation Platform
-### Maya Avezbakiev
-### mayaave@jmc.edu.ac.il
-### Updated: July 25, 2025
-
 <br>A Spring Boot web application that connects clients with legal professionals for expert consultation and advice.
 
 ## Project Overview
